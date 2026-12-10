@@ -66,11 +66,28 @@
             End Try
         End If
 
+        If My.Computer.FileSystem.FileExists(UI.UsersFolder & "\SuperSecretUser\Settings\PassIt.swfiles") = False Then
+            Dim randomint As Int64
+            Dim ran As New Random
+
+            randomint = ran.Next(100000000, 999999999)
+
+            If My.Computer.FileSystem.DirectoryExists(UI.UsersFolder & "\SuperSecretUser\Temp\swfilestemp") Then
+                My.Computer.FileSystem.DeleteDirectory(UI.UsersFolder & "\SuperSecretUser\Temp\swfilestemp", FileIO.DeleteDirectoryOption.DeleteAllContents)
+                My.Computer.FileSystem.CreateDirectory(UI.UsersFolder & "\SuperSecretUser\Temp\swfilestemp")
+            Else
+                My.Computer.FileSystem.CreateDirectory(UI.UsersFolder & "\SuperSecretUser\Temp\swfilestemp")
+            End If
+
+            Dim writer As New SWFiles.CreateSWFiles
+            writer.CreateSWFiles3File(UI.UsersFolder & "\SuperSecretUser\Settings\PassIt.swfiles", randomint.ToString, UI.UsersFolder & "\SuperSecretUser\Temp\swfilestemp")
+        End If
+
         SandboxedUser = IsSandboxed
         If IsSandboxed = True Then
             Role = TryController.Roles.StandardSandbox
         Else
-            Role = GetRole()
+            Role = GetRole_Old()
         End If
 
     End Sub
@@ -598,50 +615,62 @@
         Return UserFolderPath
     End Function
 
-    Private Function GetRole() As TryController.Roles
-        If My.Computer.FileSystem.FileExists(UserFolderPath & "\Settings\Role.swfiles") Then
-            Dim Reader As String = My.Computer.FileSystem.ReadAllText(UserFolderPath & "\Settings\Role.swfiles")
-            Try
-                Dim b As Byte() = Convert.FromBase64String(Reader)
-                Reader = System.Text.Encoding.UTF8.GetString(b)
-            Catch ex As Exception
-
-            End Try
-            Try
-                Dim b2 As Byte() = Convert.FromBase64String(Reader)
-                Reader = System.Text.Encoding.UTF8.GetString(b2)
-            Catch ex As Exception
-
-            End Try
-            Try
-                Dim b3 As Byte() = Convert.FromBase64String(Reader)
-                Reader = System.Text.Encoding.UTF8.GetString(b3)
-            Catch ex As Exception
-
-            End Try
-            Try
-                Dim b4 As Byte() = Convert.FromBase64String(Reader)
-                Reader = System.Text.Encoding.UTF8.GetString(b4)
-            Catch ex As Exception
-
-            End Try
-
-            If Reader = "73593736" Then
-                Return TryController.Roles.Guest
-            ElseIf Reader = "83835392" Then
-                Return TryController.Roles.Standard
-            ElseIf Reader = "43638462" Then
-                Return TryController.Roles.Administrator
-            ElseIf Reader = "39456543" Then
-                Return TryController.Roles.Program
-            ElseIf Reader = "19563469" Then
-                Return TryController.Roles.Developer
-            Else
+    ''' <summary>This is a copy of the old GetRole() that only supports swfiles 2.0</summary>
+    Private Function GetRole_Old() As TryController.Roles
+        If My.Computer.FileSystem.FileExists(GetUserFolderPath() & "\Settings\Role.swfiles") Then
+            If TryController.IsSWFilesVersionTheNewst(GetUserFolderPath() & "\Settings\Role.swfiles") = TryController.SWFilesVersion.SWFiles_3_0 Then
+                'This will send the user to the newer sub
+                'Return GetRole()
                 Return Nothing
+            Else
+                Dim Reader As String = My.Computer.FileSystem.ReadAllText(GetUserFolderPath() & "\Settings\Role.swfiles")
+                Try
+                    Dim b As Byte() = Convert.FromBase64String(Reader)
+                    Reader = System.Text.Encoding.UTF8.GetString(b)
+                Catch ex As Exception
+
+                End Try
+                Try
+                    Dim b2 As Byte() = Convert.FromBase64String(Reader)
+                    Reader = System.Text.Encoding.UTF8.GetString(b2)
+                Catch ex As Exception
+
+                End Try
+                Try
+                    Dim b3 As Byte() = Convert.FromBase64String(Reader)
+                    Reader = System.Text.Encoding.UTF8.GetString(b3)
+                Catch ex As Exception
+
+                End Try
+                Try
+                    Dim b4 As Byte() = Convert.FromBase64String(Reader)
+                    Reader = System.Text.Encoding.UTF8.GetString(b4)
+                Catch ex As Exception
+
+                End Try
+
+                If Reader = "73593736" Then
+                    Return TryController.Roles.Guest
+                ElseIf Reader = "83835392" Then
+                    Return TryController.Roles.Standard
+                ElseIf Reader = "43638462" Then
+                    Return TryController.Roles.Administrator
+                ElseIf Reader = "39456543" Then
+                    Return TryController.Roles.Program
+                ElseIf Reader = "19563469" Then
+                    Return TryController.Roles.Developer
+                Else
+                    Return Nothing
+                End If
             End If
         Else
             Return Nothing
         End If
+    End Function
+
+    Private Function GetRole() As TryController.Roles
+        ' I'm writing when i get the filesystem api built.
+        Return GetRole_Old()
     End Function
 
     ''' <summary>This is deprecated and no longer works.</summary>

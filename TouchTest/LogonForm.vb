@@ -246,6 +246,7 @@
     Private Sub Login() Handles Button1.Click
         If UseNewerSplitCode = True Then
             Dim WasUserCheckSuccessfully As TryController.HowWasTaskCompleted = UserManager.Login(TextBox1.Text, TextBox2.Text, True)
+            Debug.WriteLine(WasUserCheckSuccessfully.ToString())
             If WasUserCheckSuccessfully = TryController.HowWasTaskCompleted.Successfully Then
                 If My.Computer.FileSystem.FileExists(UI.SettingsFolder & "\LastKnownUser.setting") Then
                     Dim ReadMyUserData As String = My.Computer.FileSystem.ReadAllText(UI.SettingsFolder & "\LastKnownUser.setting")
@@ -270,9 +271,11 @@
                 LogonFormThings.CloseLogonForm()
             End If
             Return
+
+
         End If
 
-            Try
+        Try
             If My.Computer.FileSystem.DirectoryExists(UI.UsersFolder & "\" & TextBox1.Text) Then
                 If My.Computer.FileSystem.FileExists(UI.UsersFolder & "\" & TextBox1.Text & "\Settings\Password.swfiles") Then
 
@@ -369,6 +372,8 @@
             Catch ex As Exception
 
             End Try
+
+
             If TextBox3.Text = VGPinGV Then
                 Dim Password As String = My.Computer.FileSystem.ReadAllText(UI.UsersFolder & "\" & TextBox1.Text & "\Settings\Password.swfiles")
                 Try
@@ -383,6 +388,7 @@
                 Catch ex As Exception
 
                 End Try
+                Debug.WriteLine("sd264")
                 TextBox2.Text = Password
                 Login()
             End If

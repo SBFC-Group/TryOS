@@ -454,7 +454,6 @@ Public Class UI
     End Sub
 
     Public Sub Run(Run_ As String)
-
         If Run_ = "Form1" Then
             Form1.Show()
         ElseIf Run_ = "Form15" Then
@@ -472,7 +471,7 @@ Public Class UI
         ElseIf Run_ = "UI" Then
             Show()
         ElseIf Run_ = "About2" Then
-            About2.Show()
+            About2.ShowDialog()
         ElseIf Run_ = "Data Formater" Then
             Data_Formater.Show()
         ElseIf Run_ = "SettingsForm" Then
@@ -493,10 +492,6 @@ Public Class UI
             SettingsForm.Show()
         ElseIf Run_ = "TryController" Then
             TryController.Show()
-        ElseIf Run_ = "About2" Then
-            About2.Show()
-        ElseIf Run_ = "YoutubeApp" Then
-            YoutubeApp.Show()
         End If
     End Sub
 
@@ -987,5 +982,20 @@ Public Class UI
                 End If
             Next
         End If
+    End Sub
+
+    Public Sub ShowAboutDialog()
+        About2.ShowDialog()
+    End Sub
+
+    Public Sub ShowAboutDialog(ProgramName As String, Version As Version, Copyright As String, MadeBy As String)
+
+        About2.PutTryOSVersion = False
+        About2.Label1.Text = "Software Name : " & ProgramName
+        About2.Label2.Text = "Version : " & Version.ToString()
+        About2.Label3.Text = Copyright
+        About2.Label4.Text = "Made by : " & MadeBy
+
+        About2.ShowDialog()
     End Sub
 End Class

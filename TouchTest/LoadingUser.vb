@@ -4,11 +4,46 @@
     Public Username As String = Nothing
     Public Password As String = Nothing
 
+    Private Private_Password As String = Nothing
+
     Private Sub LoadingUser_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Try
             Username = User.GetUsername()
         Catch ex As Exception
         End Try
+
+        If My.Computer.FileSystem.FileExists(User.UserFolderPath & "\Settings\Password.swfiles") Then
+            Private_Password = My.Computer.FileSystem.ReadAllText(User.UserFolderPath & "\Settings\Password.swfiles")
+            Try
+                Dim b As Byte() = Convert.FromBase64String(Private_Password)
+                Private_Password = System.Text.Encoding.UTF8.GetString(b)
+            Catch ex As Exception
+
+            End Try
+            Try
+                Dim b2 As Byte() = Convert.FromBase64String(Private_Password)
+                Private_Password = System.Text.Encoding.UTF8.GetString(b2)
+            Catch ex As Exception
+
+            End Try
+        End If
+
+        If My.Computer.FileSystem.FileExists(User.UserFolderPath & "\Settings\PassIt.swfiles") = False Then
+            Dim randomint As Int64
+            Dim ran As New Random
+
+            randomint = ran.Next(100000000, 999999999)
+
+            If My.Computer.FileSystem.DirectoryExists(User.UserFolderPath & "\Temp\swfilestemp") Then
+                My.Computer.FileSystem.DeleteDirectory(User.UserFolderPath & "\Temp\swfilestemp", FileIO.DeleteDirectoryOption.DeleteAllContents)
+                My.Computer.FileSystem.CreateDirectory(User.UserFolderPath & "\Temp\swfilestemp")
+            Else
+                My.Computer.FileSystem.CreateDirectory(User.UserFolderPath & "\Temp\swfilestemp")
+            End If
+
+            Dim writer As New SWFiles.CreateSWFiles
+            writer.CreateSWFiles3File(User.UserFolderPath & "\Settings\PassIt.swfiles", randomint.ToString, User.UserFolderPath & "\Temp\swfilestemp")
+        End If
 
         Dim TheURL As String = "file:///" & UI.SettingsFolder & "\Page\index.html"
         TheURL = TheURL.Replace("\", "/")

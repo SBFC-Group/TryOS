@@ -78,7 +78,7 @@ copy ".\TouchTest\bin\Debug\TouchTest.exe" ".\TouchTest\bin\Debug\TryOS_Build\Tr
 :: Add More when needed.
 
 :: Remove Unneeded Files
-del ".\TouchTest\bin\Debug\TryOS_Build\SWFiles.dll"
+::del ".\TouchTest\bin\Debug\TryOS_Build\SWFiles.dll"
 del ".\TouchTest\bin\Debug\TryOS_Build\Test.dll"
 
 :: Creates TryOS Store App

@@ -6,6 +6,7 @@ Public Class TryController
     Private StartSafe As Boolean = False
 
     Public DebugManager As DebugManager
+    Public Filesystem As TryOS_Filesystem.Filesystem_TryOS
 
     Public Sub New()
 
@@ -31,6 +32,8 @@ Public Class TryController
 
     Private Sub TryController_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim args As String = Environment.CommandLine
+
+        Filesystem = New TryOS_Filesystem.Filesystem_TryOS(erehresuteg)
 
         If args.Contains("/InstallApp:") = True Then
 
@@ -58,8 +61,8 @@ Public Class TryController
             DebugManager = New DebugManager
         End If
 
-        If My.Computer.FileSystem.FileExists(UI.SettingsFolder & "\ShellName.setting") Then
-            Dim Reader As String = My.Computer.FileSystem.ReadAllText(UI.SettingsFolder & "\ShellName.setting")
+        If Filesystem.FileExists(UI.SettingsFolder & "\ShellName.setting") = True Then
+            Dim Reader As String = Filesystem.ReadAllText(UI.SettingsFolder & "\ShellName.setting")
             'UI.OpenFormByName(Reader)
 
             Try

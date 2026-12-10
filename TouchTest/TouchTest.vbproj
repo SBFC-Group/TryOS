@@ -220,6 +220,7 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="DefaultAppClass.vb" />
+    <Compile Include="Filesystem\Filesystem_TryOS.vb" />
     <Compile Include="Form48Data.vb" />
     <Compile Include="FunnyCode.vb" />
     <Compile Include="LoadingUser.Designer.vb">

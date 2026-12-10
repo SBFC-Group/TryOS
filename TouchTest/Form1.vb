@@ -43,13 +43,17 @@ Public Class Form1
 
     Public ThemeManager As ThemeManager
 
+    Public Filesystem_local As TryOS_Filesystem.Filesystem_TryOS
+
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.Icon = My.Resources.desktop_windows_119229
 
         If IsSandboxingEnabled = True Then
             SandboxedUser = New UserManager(User.GetUsername(), True)
+            Filesystem_local = New TryOS_Filesystem.Filesystem_TryOS(SandboxedUser)
         Else
             SandboxedUser = New UserManager(User.GetUsername(), False)
+            Filesystem_local = New TryOS_Filesystem.Filesystem_TryOS(User)
         End If
 
         Timer1.Start()
@@ -128,7 +132,7 @@ Public Class Form1
         End If
 
         If UI.LogonBool = False Then
-            If My.Computer.FileSystem.FileExists(User.UserFolderPath & "\Settings\DisallowCustom.swfiles") Then
+            If Filesystem_local.FileExists("user:\Settings\DisallowCustom.swfiles") Then
                 UI.DisableCustomCode = True
             Else
                 UI.DisableCustomCode = False
@@ -184,11 +188,11 @@ Public Class Form1
             End If
         End If
 
-        If My.Computer.FileSystem.FileExists(User.UserFolderPath & "\Settings\AutoRunApp.swfiles") Then
-            Dim Reader As String = My.Computer.FileSystem.ReadAllText(User.UserFolderPath & "\Settings\AutoRunApp.swfiles")
+        If Filesystem_local.FileExists("user:\Settings\AutoRunApp.swfiles") Then
+            Dim Reader As String = Filesystem_local.ReadAllText("user:\Settings\AutoRunApp.swfiles")
             Dim DllName As String = Nothing
-            If My.Computer.FileSystem.FileExists(UI.AppsFolder & "\" & Reader & "\DllPath.txt") = True Then
-                DllName = My.Computer.FileSystem.ReadAllText(UI.AppsFolder & "\" & Reader & "\DllPath.txt")
+            If Filesystem_local.FileExists(UI.AppsFolder & "\" & Reader & "\DllPath.txt") = True Then
+                DllName = Filesystem_local.ReadAllText(UI.AppsFolder & "\" & Reader & "\DllPath.txt")
             Else
                 DllName = UI.AppsFolder & "\" & Reader & "\Main.dll"
             End If
@@ -197,9 +201,9 @@ Public Class Form1
             Catch ex As Exception
                 UI.ShowError(ex.Message)
             End Try
-        ElseIf My.Computer.FileSystem.FileExists(User.UserFolderPath & "\Settings\AutoRunDllApp.swfiles") Then
+        ElseIf Filesystem_local.FileExists("user:\Settings\AutoRunDllApp.swfiles") Then
             Try
-                OpenChildForm(UI.GetFormFromAppDll(My.Computer.FileSystem.ReadAllText(User.UserFolderPath & "\Settings\AutoRunDllApp.swfiles")))
+                OpenChildForm(UI.GetFormFromAppDll(Filesystem_local.ReadAllText("user:\Settings\AutoRunDllApp.swfiles")))
             Catch ex As Exception
                 UI.ShowError(ex.Message)
             End Try
