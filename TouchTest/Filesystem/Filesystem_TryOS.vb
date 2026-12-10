@@ -17,6 +17,12 @@
             End If
         End Function
 
+        Public Function GetWindowsPath(path As String) As String
+            path = path.Replace("root:", GetProgramPathString())
+            path = path.Replace("user:", GetUser().GetUserFolderPath())
+            Return path
+        End Function
+
         Public Function GetProgramPathString() As String
             Return My.Application.Info.DirectoryPath
         End Function

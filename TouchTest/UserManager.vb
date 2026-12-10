@@ -696,10 +696,10 @@
             Return TryController.HowWasTaskCompleted.Canceled
         End If
 
-        If My.Computer.FileSystem.DirectoryExists(UI.UsersFolder & "\" & Username) = True Then
-            If My.Computer.FileSystem.FileExists(UI.UsersFolder & "\" & Username & "\Settings\Password.swfiles") = True Then
+        If TryController.Filesystem.DirectoryExists(UI.UsersFolder & "\" & Username) = True Then
+            If TryController.Filesystem.FileExists(UI.UsersFolder & "\" & Username & "\Settings\Password.swfiles") = True Then
 
-                Dim tempPassword As String = My.Computer.FileSystem.ReadAllText(UI.UsersFolder & "\" & Username & "\Settings\Password.swfiles")
+                Dim tempPassword As String = TryController.Filesystem.ReadAllText(UI.UsersFolder & "\" & Username & "\Settings\Password.swfiles")
                 If tempPassword = "" Then
                     If ShowErrors = True Then
                         UI.ShowError("""Password.swfiles"" can't be nothing.", ErrorMSGBox.Alerts.Critical)
@@ -722,8 +722,8 @@
                 End If
 
                 Dim UserMode As String = Nothing
-                If My.Computer.FileSystem.FileExists(UI.UsersFolder & "\" & Username & "\Settings\UserMode.swfiles") Then
-                    UserMode = My.Computer.FileSystem.ReadAllText(UI.UsersFolder & "\" & Username & "\Settings\UserMode.swfiles")
+                If TryController.Filesystem.FileExists(UI.UsersFolder & "\" & Username & "\Settings\UserMode.swfiles") Then
+                    UserMode = TryController.Filesystem.ReadAllText(UI.UsersFolder & "\" & Username & "\Settings\UserMode.swfiles")
                 End If
 
                 If UserMode = "UserMode=Disabled" Then

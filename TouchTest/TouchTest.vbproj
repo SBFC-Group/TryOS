@@ -221,6 +221,7 @@
     </Compile>
     <Compile Include="DefaultAppClass.vb" />
     <Compile Include="Filesystem\Filesystem_TryOS.vb" />
+    <Compile Include="Filesystem\Filesystem_TryOS_Temp.vb" />
     <Compile Include="Form48Data.vb" />
     <Compile Include="FunnyCode.vb" />
     <Compile Include="LoadingUser.Designer.vb">
